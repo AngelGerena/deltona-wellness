@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OG Image Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 1200px;
+      height: 630px;
+      background: linear-gradient(135deg, #5B7A5E 0%, #7A9A7D 100%);
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(245, 240, 232, 0.1) 0%, transparent 50%);
+    }
+    .container {
+      text-align: center;
+      z-index: 1;
+      padding: 60px;
+      max-width: 900px;
+    }
+    .logo {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 40px;
+      background: #F5F0E8;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .logo svg {
+      width: 60px;
+      height: 60px;
+      fill: #5B7A5E;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: #F5F0E8;
+      margin-bottom: 24px;
+      line-height: 1.2;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .subtitle {
+      font-size: 28px;
+      color: #E8DCC8;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .description {
+      font-size: 22px;
+      color: rgba(245, 240, 232, 0.9);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+        <path d="M2 17L12 22L22 17"/>
+        <path d="M2 12L12 17L22 12"/>
+      </svg>
+    </div>
+    <h1>Deltona Wellness &<br/>Psychiatry Clinic</h1>
+    <div class="subtitle">Vanessa Balous, PMHNP-BC</div>
+    <div class="description">Compassionate mental health care in Orange City, FL</div>
+  </div>
+</body>
+</html>

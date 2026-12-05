@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Image Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+        }
+        #canvas-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        canvas {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .controls {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        button {
+            padding: 12px 24px;
+            background: #8B7355;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        button:hover {
+            background: #6d5a43;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <h1>Social Media Preview Image Generator</h1>
+        <p>This will generate a 1200x630px image optimized for social media sharing.</p>
+        <button onclick="downloadImage()">Download OG Image</button>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="ogCanvas" width="1200" height="630"></canvas>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('ogCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function drawOGImage() {
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+            gradient.addColorStop(0, '#f8f7f4');
+            gradient.addColorStop(1, '#e8e6e1');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 1200, 630);
+
+            // Accent gradient bar on left
+            const accentGradient = ctx.createLinearGradient(0, 0, 0, 630);
+            accentGradient.addColorStop(0, '#8B7355');
+            accentGradient.addColorStop(1, '#6d5a43');
+            ctx.fillStyle = accentGradient;
+            ctx.fillRect(0, 0, 12, 630);
+
+            // Decorative olive circle (top right)
+            ctx.fillStyle = 'rgba(139, 115, 85, 0.1)';
+            ctx.beginPath();
+            ctx.arc(1100, 100, 150, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Main title
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 72px "Playfair Display", Georgia, serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('Deltona Wellness &', 80, 180);
+            ctx.fillText('Psychiatry Clinic', 80, 270);
+
+            // Subtitle
+            ctx.fillStyle = '#8B7355';
+            ctx.font = '36px "DM Sans", sans-serif';
+            ctx.fillText('Holistic Mental Health Care', 80, 340);
+
+            // Location
+            ctx.fillStyle = '#5a6c7d';
+            ctx.font = '28px "DM Sans", sans-serif';
+            ctx.fillText('Orange City, Florida', 80, 395);
+
+            // Decorative line
+            ctx.strokeStyle = '#8B7355';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(80, 430);
+            ctx.lineTo(280, 430);
+            ctx.stroke();
+
+            // Services list
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = '24px "DM Sans", sans-serif';
+            const services = [
+                '• Mental Health Treatment',
+                '• IV Therapy & Wellness',
+                '• Holistic Approaches'
+            ];
+            services.forEach((service, index) => {
+                ctx.fillText(service, 80, 480 + (index * 40));
+            });
+
+            // Provider name
+            ctx.fillStyle = '#8B7355';
+            ctx.font = 'italic 26px "Playfair Display", Georgia, serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('Led by Vanessa Balous, PMHNP-BC', 1120, 580);
+        }
+
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = 'og-image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Draw on load
+        drawOGImage();
+    </script>
+</body>
+</html>
