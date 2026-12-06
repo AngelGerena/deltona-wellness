@@ -35,6 +35,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
     <script type="module" crossorigin src="/assets/index-DXmUAPdg.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CWoT9Be9.css">
+    <style id="mobile-width-fix">/* Phones: Tailwind grids that only set columns at lg (e.g. the booking page's "grid lg:grid-cols-5") fall back to one auto-sized column, which grows to fit its widest content (about 475px) and gets cut off at the screen edge. Give those grids a single column that fits the screen. Low specificity so any real grid-cols-* class still wins. */
+:where(.grid){grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}h1,h2,h3,h4,p,label,li{overflow-wrap:break-word}
+@media (max-width:640px){form.space-y-8>.flex.items-center.justify-between.mb-8{gap:8px}form.space-y-8>.flex.items-center.justify-between.mb-8>.flex.items-center{gap:6px;min-width:0}form.space-y-8>.flex.items-center.justify-between.mb-8 span{font-size:12px;white-space:nowrap}form.space-y-8>.flex.items-center.justify-between.mb-8>.flex.items-center>div{flex:none;width:32px;height:32px;font-size:13px}}</style>
+    <script>/* Show appointment times as 1:30 PM instead of 13:30. Display only: the value sent to the booking system is unchanged. */window.__ampm=function(t){if(!t)return t;var m=/^(\d{1,2}):(\d{2})/.exec(String(t));if(!m)return t;var h=+m[1];return (h%12||12)+":"+m[2]+" "+(h<12?"AM":"PM")};</script>
     <style id="mobile-overflow-fix">html,body{overflow-x:hidden;max-width:100%}@supports (overflow:clip){html,body{overflow-x:clip}}html{font-variant-emoji:text}</style>
   </head>
   <body>
